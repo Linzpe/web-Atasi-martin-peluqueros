@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atasí & Martín · Peluquería de Caballeros · Granada</title>
+    <meta name="description" content="Peluquería de caballeros en Granada. Corte, arreglo de barba y servicios premium para hombre. C/ Arabial 125, Granada. Tel: 858 717 140.">
+    <meta property="og:title" content="Atasí & Martín · Peluquería de Caballeros · Granada">
+    <meta property="og:description" content="Corte, barba y estilo. Tu peluquería de confianza en Granada.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --brand:      #0C0C0C;
+            --gold:       #C4995A;
+            --gold-light: #D4B07A;
+            --off-white:  #F2EDE4;
+            --muted:      #888;
+            --font-head:  'Oswald', sans-serif;
+            --font-body:  'DM Sans', sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--brand); color: var(--off-white); font-family: var(--font-body); font-weight: 300; }
+        h1,h2,h3,.font-head { font-family: var(--font-head); letter-spacing: 0.06em; }
+
+        /* ── HEADER ── */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+            padding: 1.25rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: background .4s, backdrop-filter .4s;
+        }
+        header.scrolled {
+            background: rgba(12,12,12,.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(196,153,90,.15);
+        }
+        .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+        .nav-logo svg { height: 32px; width: auto; }
+        .nav-logo-text {
+            font-family: var(--font-head); font-size: 0.85rem; font-weight: 500;
+            letter-spacing: 0.18em; text-transform: uppercase; color: var(--off-white);
+        }
+        nav { display: flex; gap: 2rem; }
+        nav a {
+            font-family: var(--font-head); font-size: 0.75rem; font-weight: 400;
+            letter-spacing: 0.14em; text-transform: uppercase;
+            color: rgba(242,237,228,.65); text-decoration: none;
+            transition: color .25s;
+        }
+        nav a:hover { color: var(--gold); }
+
+        /* hamburger */
+        .ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+        .ham span { display: block; width: 24px; height: 1.5px; background: var(--off-white); transition: all .3s; }
+        .mobile-nav {
+            display: none; position: fixed; inset: 0; z-index: 40;
+            background: var(--brand); flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+        }
+        .mobile-nav.open { display: flex; }
+        .mobile-nav a {
+            font-family: var(--font-head); font-size: 2rem; font-weight: 500;
+            letter-spacing: 0.12em; text-transform: uppercase; color: var(--off-white);
+            text-decoration: none; transition: color .25s;
+        }
+        .mobile-nav a:hover { color: var(--gold); }
+        .mobile-nav .close-btn {
+            position: absolute; top: 1.5rem; right: 2rem;
+            background: none; border: none; color: var(--off-white); font-size: 1.8rem; cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .ham { display: flex; }
+        }
+
+        /* ── HERO ── */
+        #hero {
+            position: relative; height: 100vh; min-height: 620px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        #hero-bg {
+            position: absolute; inset: 0;
+            background-image: url('foto2.png');
+            background-size: cover; background-position: center;
+            filter: grayscale(20%);
+            transform: scale(1.04);
+            transition: transform 8s ease;
+        }
+        #hero.loaded #hero-bg { transform: scale(1); }
+        #hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(12,12,12,.55) 0%, rgba(12,12,12,.72) 60%, rgba(12,12,12,.92) 100%);
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            text-align: center; padding: 0 1.5rem;
+        }
+        .hero-kicker {
+            font-family: var(--font-head); font-size: 0.65rem; font-weight: 400;
+            letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold);
+            display: flex; align-items: center; justify-content: center; gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .hero-kicker::before, .hero-kicker::after {
+            content: ''; display: block; width: 48px; height: 1px; background: var(--gold); opacity: .6;
+        }
+        .hero-title {
+            font-family: var(--font-head); font-size: clamp(3.5rem, 10vw, 8rem);
+            font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+            color: #fff; line-height: 0.92;
+        }
+        .hero-title .amp {
+            color: var(--gold); font-weight: 300;
+        }
+        .hero-sub {
+            margin-top: 1.5rem;
+            font-family: var(--font-head); font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+            font-weight: 300; letter-spacing: 0.38em; text-transform: uppercase;
+            color: rgba(242,237,228,.65);
+        }
+        .hero-cta {
+            margin-top: 3rem;
+            display: inline-flex; align-items: center; gap: 0.75rem;
+            font-family: var(--font-head); font-size: 0.72rem; font-weight: 500;
+            letter-spacing: 0.22em; text-transform: uppercase;
+            color: var(--brand); background: var(--gold);
+            text-decoration: none; padding: 1rem 2.5rem;
+            transition: background .25s, transform .25s;
+        }
+        .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+        .scroll-hint {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+            z-index: 2;
+        }
+        .scroll-hint span {
+            font-family: var(--font-head); font-size: 0.6rem; letter-spacing: 0.28em;
+            text-transform: uppercase; color: rgba(242,237,228,.4);
+        }
+        .scroll-arrow {
+            width: 1px; height: 48px; background: var(--gold); opacity: .5;
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0%, 100% { transform: scaleY(1); opacity: .5; }
+            50% { transform: scaleY(.6); opacity: .2; }
+        }
+
+        /* ── GOLD DIVIDER ── */
+        .gold-rule {
+            border: none; border-top: 1px solid rgba(196,153,90,.25);
+        }
+        .gold-diamond {
+            display: flex; align-items: center; justify-content: center;
+            gap: 1rem; padding: 2.5rem 0;
+        }
+        .gold-diamond::before, .gold-diamond::after {
+            content: ''; flex: 1; height: 1px; background: rgba(196,153,90,.2);
+        }
+
+        /* ── SECTION BASE ── */
+        section { padding: 6rem 2rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .sec-label {
+            font-family: var(--font-head); font-size: 0.62rem; font-weight: 400;
+            letter-spacing: 0.36em; text-transform: uppercase; color: var(--gold);
+            display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.5rem;
+        }
+        .sec-label::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--gold); opacity: .5; }
+        .sec-title {
+            font-family: var(--font-head); font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+            color: #fff; line-height: 1;
+        }
+
+        /* ── SERVICES ── */
+        #servicios { background: #111; }
+        .service-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1px; background: rgba(196,153,90,.12); margin-top: 3.5rem;
+        }
+        .service-item {
+            background: #111; padding: 2.5rem 2rem;
+            transition: background .3s;
+        }
+        .service-item:hover { background: #181818; }
+        .service-num {
+            font-family: var(--font-head); font-size: 0.7rem; font-weight: 300;
+            letter-spacing: 0.3em; color: var(--gold); margin-bottom: 1.2rem;
+        }
+        .service-name {
+            font-family: var(--font-head); font-size: 1.4rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.08em; color: #fff;
+        }
+        .service-desc {
+            margin-top: 0.75rem; font-size: 0.85rem; line-height: 1.7;
+            color: rgba(242,237,228,.5);
+        }
+
+        /* ── HORARIO ── */
+        #horario { background: var(--brand); }
+        .schedule-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            max-width: 520px; margin-top: 3rem;
+            border: 1px solid rgba(196,153,90,.18);
+        }
+        .sch-row {
+            display: contents;
+        }
+        .sch-day, .sch-time {
+            padding: 1rem 1.5rem; font-size: 0.88rem;
+            border-bottom: 1px solid rgba(196,153,90,.1);
+        }
+        .sch-day { font-family: var(--font-head); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+        .sch-time { color: rgba(242,237,228,.7); border-left: 1px solid rgba(196,153,90,.1); }
+        .sch-time.closed { color: rgba(242,237,228,.3); font-style: italic; }
+        .sch-row:last-child .sch-day,
+        .sch-row:last-child .sch-time { border-bottom: none; }
+
+        /* ── CONTACTO ── */
+        #contacto { background: #0D0D0D; }
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 4rem; margin-top: 3.5rem; align-items: start;
+        }
+        @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+        .contact-item { display: flex; flex-direction: column; gap: 0.4rem; }
+        .contact-label {
+            font-family: var(--font-head); font-size: 0.6rem; font-weight: 400;
+            letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); opacity: .8;
+        }
+        .contact-value {
+            font-family: var(--font-head); font-size: 1.6rem; font-weight: 500;
+            letter-spacing: 0.04em; color: #fff; text-decoration: none;
+            transition: color .25s;
+        }
+        a.contact-value:hover { color: var(--gold); }
+        .contact-sub { font-size: 0.82rem; color: rgba(242,237,228,.45); margin-top: 0.2rem; }
+        .cta-call {
+            display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 2rem;
+            font-family: var(--font-head); font-size: 0.72rem; font-weight: 500;
+            letter-spacing: 0.22em; text-transform: uppercase;
+            color: var(--brand); background: var(--gold);
+            text-decoration: none; padding: 1rem 2rem;
+            transition: background .25s;
+        }
+        .cta-call:hover { background: var(--gold-light); }
+        .map-wrapper {
+            width: 100%; aspect-ratio: 4/3;
+            border: 1px solid rgba(196,153,90,.2); overflow: hidden;
+            filter: grayscale(40%) contrast(1.05);
+        }
+        .map-wrapper iframe { width: 100%; height: 100%; border: none; display: block; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #080808; padding: 2.5rem 2rem;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+            border-top: 1px solid rgba(196,153,90,.12);
+        }
+        .footer-brand {
+            font-family: var(--font-head); font-size: 0.65rem; font-weight: 400;
+            letter-spacing: 0.22em; text-transform: uppercase; color: rgba(242,237,228,.35);
+        }
+        .footer-copy {
+            font-size: 0.72rem; color: rgba(242,237,228,.2);
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="site-header">
+    <a href="#" class="nav-logo" aria-label="Atasí &amp; Martín inicio">
+        <!-- Logo SVG inline pequeño -->
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="18,4 32,28 18,22 4,28" fill="none" stroke="#C4995A" stroke-width="1.5"/>
+            <polygon points="18,10 28,28 18,22 8,28" fill="#C4995A" opacity=".25"/>
+            <line x1="18" y1="4" x2="18" y2="32" stroke="#C4995A" stroke-width="1" opacity=".5"/>
+        </svg>
+        <span class="nav-logo-text">Atasí &amp; Martín</span>
+    </a>
+    <nav aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#horario">Horario</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="ham" id="ham-btn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+    <button class="close-btn" id="close-nav" aria-label="Cerrar menú">&times;</button>
+    <a href="#servicios" class="mobile-link">Servicios</a>
+    <a href="#horario" class="mobile-link">Horario</a>
+    <a href="#contacto" class="mobile-link">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section id="hero" aria-label="Portada">
+    <div id="hero-bg" role="img" aria-label="Interior de la peluquería Atasí &amp; Martín"></div>
+    <div id="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+        <p class="hero-kicker">Peluquería de Caballeros</p>
+
+        <!-- LOGO SVG principal -->
+        <div style="margin-bottom: 1.5rem; display: flex; justify-content: center;">
+            <svg viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg" style="width: min(340px, 90vw);" aria-label="Atasí &amp; Martín logo">
+                <!-- Monograma geométrico central -->
+                <g transform="translate(125, 8)">
+                    <!-- Diamante exterior -->
+                    <polygon points="15,0 30,15 15,30 0,15" fill="none" stroke="#C4995A" stroke-width="1.2"/>
+                    <!-- M interior -->
+                    <polyline points="5,22 5,10 15,18 25,10 25,22" fill="none" stroke="#C4995A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+                <!-- ATASÍ -->
+                <text x="108" y="52" text-anchor="end"
+                    font-family="Oswald, sans-serif" font-size="22" font-weight="600"
+                    letter-spacing="6" fill="#FFFFFF" text-rendering="geometricPrecision">ATASÍ</text>
+
+                <!-- MARTÍN -->
+                <text x="172" y="52" text-anchor="start"
+                    font-family="Oswald, sans-serif" font-size="22" font-weight="600"
+                    letter-spacing="6" fill="#FFFFFF" text-rendering="geometricPrecision">MARTÍN</text>
+
+                <!-- Línea decorativa bajo -->
+                <line x1="30" y1="60" x2="250" y2="60" stroke="#C4995A" stroke-width=".6" opacity=".5"/>
+
+                <!-- Subtítulo -->
+                <text x="140" y="74" text-anchor="middle"
+                    font-family="Oswald, sans-serif" font-size="8" font-weight="300"
+                    letter-spacing="5" fill="#C4995A" opacity=".8">PELUQUERÍA DE CABALLEROS</text>
+            </svg>
+        </div>
+
+        <a href="tel:+34858717140" class="hero-cta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            858 717 140
+        </a>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-arrow"></div>
+    </div>
+</section>
+
+<!-- GOLD DIAMOND DIVIDER -->
+<div class="gold-diamond container">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <polygon points="7,1 13,7 7,13 1,7" fill="#C4995A" opacity=".6"/>
+    </svg>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios" aria-labelledby="serv-title">
+    <div class="container">
+        <p class="sec-label">Lo que hacemos</p>
+        <h2 class="sec-title" id="serv-title">Servicios</h2>
+        <div class="service-grid">
+            <div class="service-item">
+                <p class="service-num">01</p>
+                <h3 class="service-name">Corte de cabello</h3>
+                <p class="service-desc">Cortes clásicos y modernos adaptados a tu estilo. Fade, texturizado, clásico o lo que necesites.</p>
+            </div>
+            <div class="service-item">
+                <p class="service-num">02</p>
+                <h3 class="service-name">Arreglo de barba</h3>
+                <p class="service-desc">Perfilado, recorte y cuidado completo de la barba para un acabado impecable.</p>
+            </div>
+            <div class="service-item">
+                <p class="service-num">03</p>
+                <h3 class="service-name">Corte + Barba</h3>
+                <p class="service-desc">El combo completo para salir perfectamente arreglado de pies a cabeza.</p>
+            </div>
+            <div class="service-item">
+                <p class="service-num">04</p>
+                <h3 class="service-name">Tinte y color</h3>
+                <p class="service-desc">Coloración profesional para uniformar, matizar o dar un giro a tu look.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HORARIO -->
+<section id="horario" aria-labelledby="hor-title">
+    <div class="container">
+        <p class="sec-label">Cuándo estamos</p>
+        <h2 class="sec-title" id="hor-title">Horario</h2>
+        <div class="schedule-grid" role="table" aria-label="Horario de apertura">
+            <div class="sch-row" role="row">
+                <div class="sch-day" role="cell">Lunes – Jueves</div>
+                <div class="sch-time" role="cell">9:30–13:30 · 16:30–20:30</div>
+            </div>
+            <div class="sch-row" role="row">
+                <div class="sch-day" role="cell">Viernes</div>
+                <div class="sch-time" role="cell">9:30–17:00</div>
+            </div>
+            <div class="sch-row" role="row">
+                <div class="sch-day" role="cell">Sábado</div>
+                <div class="sch-time closed" role="cell">Cerrado</div>
+            </div>
+            <div class="sch-row" role="row">
+                <div class="sch-day" role="cell">Domingo</div>
+                <div class="sch-time closed" role="cell">Cerrado</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" aria-labelledby="cont-title">
+    <div class="container">
+        <p class="sec-label">Cómo llegar</p>
+        <h2 class="sec-title" id="cont-title">Contacto</h2>
+        <div class="contact-grid">
+            <div>
+                <div class="contact-item" style="margin-bottom: 2.5rem;">
+                    <span class="contact-label">Teléfono</span>
+                    <a href="tel:+34858717140" class="contact-value">858 717 140</a>
+                    <span class="contact-sub">Llámanos para consultar o pedir cita</span>
+                    <a href="tel:+34858717140" class="cta-call" style="margin-top: 1.5rem;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        Llamar ahora
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Dirección</span>
+                    <span class="contact-value" style="font-size: 1.15rem; cursor: default;">C/ Arabial, 125 · Bajo 5</span>
+                    <span class="contact-sub">Ronda, 18004 Granada</span>
+                </div>
+            </div>
+            <div class="map-wrapper">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d796.8!2d-3.6065!3d37.1773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd71fcea7f0f5671%3A0x5f4a23e91d3b5f7e!2sCalle%20Arabial%2C%20125%2C%2018004%20Granada!5e0!3m2!1ses!2ses!4v1688000000000!5m2!1ses!2ses"
+                    title="Ubicación de Atasí &amp; Martín en Google Maps"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <span class="footer-brand">Atasí &amp; Martín · Peluquería de Caballeros · Granada</span>
+    <span class="footer-copy">&copy; 2025</span>
+</footer>
+
+<script>
+    // Header scroll effect
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Hero parallax subtle
+    const heroBg = document.getElementById('hero-bg');
+    const hero = document.getElementById('hero');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY < window.innerHeight) {
+            heroBg.style.transform = `scale(1) translateY(${window.scrollY * 0.3}px)`;
+        }
+    }, { passive: true });
+
+    // Hero loaded class (slight zoom-out effect)
+    window.addEventListener('load', () => {
+        hero.classList.add('loaded');
+    });
+
+    // Mobile nav
+    const hamBtn = document.getElementById('ham-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    const closeNav = document.getElementById('close-nav');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function openNav() {
+        mobileNav.classList.add('open');
+        hamBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMobileNav() {
+        mobileNav.classList.remove('open');
+        hamBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+
+    hamBtn.addEventListener('click', openNav);
+    closeNav.addEventListener('click', closeMobileNav);
+    mobileLinks.forEach(l => l.addEventListener('click', closeMobileNav));
+</script>
+
+</body>
+</html>
